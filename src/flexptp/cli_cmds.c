@@ -386,8 +386,12 @@ void ptp_register_cli_commands() {
 
 void ptp_remove_cli_commands() {
 #ifdef CLI_REMOVE_CMD
-    for (uint8_t i = 0; i < CMD_N; i++) {
-        CLI_REMOVE_CMD(i);
+    // The handles CLI_REG_CMD returned, not the loop index: the index named positions 0..CMD_N-1
+    // of the application's whole command table, whoever's commands they were. Last first, because
+    // a CLI whose handles are positions moves every later command down when one is removed, and
+    // the handles registered first must still be right when their turn comes.
+    for (uint8_t i = CMD_N; i > 0; i--) {
+        CLI_REMOVE_CMD(sCmds[i - 1]);
     }
 #endif // CLI_REMOVE_CMD
 }
