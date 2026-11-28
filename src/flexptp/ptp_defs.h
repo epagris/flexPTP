@@ -219,11 +219,13 @@ extern const uint8_t PTP_ETHERNET_PEER_DELAY[6]; ///< PTP's L2 Peer_Delay Ethern
 // ---- NETWORK-HOST CONVERSIONS ----
 // -- These are STATICALLY COMPUTABLE macros! ---
 
-#define FLEXPTP_htonl(a)          \
-    ((((a) >> 24) & 0x000000ff) | \
-     (((a) >> 8) & 0x0000ff00) |  \
-     (((a) << 8) & 0x00ff0000) |  \
-     (((a) << 24) & 0xff000000))
+// Shifted as uint32_t whatever the argument's type: TimestampI.nanosec is an int32_t, and shifting
+// a signed value into or past its sign bit is undefined.
+#define FLEXPTP_htonl(a)                      \
+    (((((uint32_t)(a)) >> 24) & 0x000000ff) | \
+     ((((uint32_t)(a)) >> 8) & 0x0000ff00) |  \
+     ((((uint32_t)(a)) << 8) & 0x00ff0000) |  \
+     ((((uint32_t)(a)) << 24) & 0xff000000))
 
 #define FLEXPTP_ntohl(a) FLEXPTP_htonl((a))
 

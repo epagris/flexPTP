@@ -169,7 +169,7 @@ void ptp_write_binary_timestamps(void *pPayload, const TimestampI *ts, uint8_t n
     uint8_t i;
     for (i = 0; i < n; i++) {
         // get timestamp data
-        uint64_t sec = FLEXPTP_htonll(ts->sec << 16);
+        uint64_t sec = FLEXPTP_htonll((uint64_t)ts->sec << 16);
         uint64_t nanosec = FLEXPTP_htonl(ts->nanosec);
 
         // fill in time data
@@ -201,7 +201,7 @@ void ptp_extract_timestamps(TimestampI *ts, void *pPayload, uint8_t n) {
         p += 4;
 
         // network->host
-        ts->sec = FLEXPTP_ntohll(ts->sec << 16);
+        ts->sec = FLEXPTP_ntohll((uint64_t)ts->sec << 16);
         ts->nanosec = FLEXPTP_ntohl(ts->nanosec);
 
         // step to next timestamp
