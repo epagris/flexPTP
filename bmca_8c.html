@@ -153,6 +153,8 @@ Functions</h2></td></tr>
 <tr class="separator:a37bb05243e69024d549858b9629b3fbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab762665263cc9d44a6500a7bd1b0827d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bmca_8c.html#ab762665263cc9d44a6500a7bd1b0827d">ptp_handle_announce_msg</a> (<a class="el" href="struct_ptp_announce_body.html">PtpAnnounceBody</a> *pAnn, <a class="el" href="struct_ptp_header.html">PtpHeader</a> *pHeader)</td></tr>
 <tr class="separator:ab762665263cc9d44a6500a7bd1b0827d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accb8750c999aa50a43551fa1ba8bce5d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bmca_8c.html#accb8750c999aa50a43551fa1ba8bce5d">ptp_bmca_is_parent</a> (const <a class="el" href="struct_ptp_header.html">PtpHeader</a> *pHeader)</td></tr>
+<tr class="separator:accb8750c999aa50a43551fa1ba8bce5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e5c40fe2c860e51dfca0f10d9395625"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bmca_8c.html#a7e5c40fe2c860e51dfca0f10d9395625">ptp_bmca_init</a> ()</td></tr>
 <tr class="separator:a7e5c40fe2c860e51dfca0f10d9395625"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a254b6b1b067615e76900751e78c33c3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bmca_8c.html#a254b6b1b067615e76900751e78c33c3f">ptp_bmca_destroy</a> ()</td></tr>
@@ -261,7 +263,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Destroy SBMC module. </p>
 
-<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00207">207</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00214">214</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
 
 </div>
 </div>
@@ -309,7 +311,36 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Initialize SBMC module. </p>
 
-<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00193">193</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00200">200</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
+
+</div>
+</div>
+<a id="accb8750c999aa50a43551fa1ba8bce5d" name="accb8750c999aa50a43551fa1ba8bce5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accb8750c999aa50a43551fa1ba8bce5d">&#9670;&#160;</a></span>ptp_bmca_is_parent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ptp_bmca_is_parent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_ptp_header.html">PtpHeader</a> *&#160;</td>
+          <td class="paramname"><em>pHeader</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Is this message from the selected master's port &ndash; the port whose Announce won the BMCA?</p>
+<p>That is the parent port, not the grandmaster: behind a boundary clock or a gPTP bridge, Sync comes from the neighbouring port, which is also where the winning Announce came from.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pHeader</td><td>header of the received message </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if the message's sourcePortIdentity is the parent port's </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00196">196</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
 
 </div>
 </div>
@@ -329,7 +360,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Reset the SBMC module. </p>
 
-<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00211">211</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="bmca_8c_source.html#l00218">218</a> of file <a class="el" href="bmca_8c_source.html">bmca.c</a>.</p>
 
 </div>
 </div>

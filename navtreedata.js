@@ -201,12 +201,12 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_h743_ethernetif_modifications.html",
-"flexptp__options__stm32h743_8h.html#a61bf41647b76c270fe5bb7079eada447",
-"minmax_8h.html#a3acffbd305ee72dcd4593c0d8af64a4f",
-"porting.html#port-config-BMCA",
-"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa958e6a2751a6051e4f8b7bf20f8fee69",
-"slave_8h.html#a30aa49f0ba417a3c8c6a820568b4d61a",
-"swoperation.html#best-master-clock-algorithm"
+"flexptp__options__stm32h743_8h.html#a342eded57d8df50e4ec8697696b3f1ad",
+"master_8h_source.html",
+"porting.html#hardware-clock-driver",
+"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa4f5002b8091c67ce622b1df0e79e0362",
+"slave_8h.html",
+"swoperation.html#autotoc_md96"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

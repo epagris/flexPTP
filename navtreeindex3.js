@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"porting.html#hardware-clock-driver":[4,0,2],
+"porting.html#network-stack-driver":[4,0,1],
 "porting.html#port-config-BMCA":[4,1,0,1,1],
 "porting.html#port-config-clock-dataset":[4,1,0,1,3],
 "porting.html#port-config-configuration":[4,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "ptp__types_8h.html#a0f2deb690644fe2c5751684018fe84a6a247f93ab5be884d4744b0dd251dbd809":[10,0,1,0,37,24,1],
 "ptp__types_8h.html#a0f2deb690644fe2c5751684018fe84a6aa4dd92f7040358db83f64cff994d1524":[10,0,1,0,37,24,0],
 "ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aa":[10,0,1,0,37,29],
-"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa2743d542618a92166b40492bdb1250f3":[10,0,1,0,37,29,4],
-"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa4f5002b8091c67ce622b1df0e79e0362":[10,0,1,0,37,29,1],
-"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa75231573238596e00fccde414245bf2c":[10,0,1,0,37,29,2]
+"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa2743d542618a92166b40492bdb1250f3":[10,0,1,0,37,29,4]
 };

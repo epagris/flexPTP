@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"master_8h_source.html":[10,0,1,0,20],
+"minmax_8h.html":[10,0,1,0,21],
 "minmax_8h.html#a3acffbd305ee72dcd4593c0d8af64a4f":[10,0,1,0,21,1],
 "minmax_8h.html#afa99ec4acc4ecb2dc3c2d05da15d0e3f":[10,0,1,0,21,0],
 "minmax_8h_source.html":[10,0,1,0,21],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "porting.html#autotoc_md67":[4,1,0],
 "porting.html#autotoc_md68":[4,1,0,1],
 "porting.html#autotoc_md69":[4,1,0,1,0],
-"porting.html#autotoc_md70":[4,1,1],
-"porting.html#hardware-clock-driver":[4,0,2],
-"porting.html#network-stack-driver":[4,0,1]
+"porting.html#autotoc_md70":[4,1,1]
 };

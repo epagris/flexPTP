@@ -1,5 +1,9 @@
 var NAVTREEINDEX6 =
 {
+"swoperation.html#autotoc_md96":[8,0,0,1],
+"swoperation.html#autotoc_md97":[8,0,2,0],
+"swoperation.html#autotoc_md98":[8,0,2,1],
+"swoperation.html#autotoc_md99":[8,0,2,1,0],
 "swoperation.html#best-master-clock-algorithm":[8,0,1],
 "swoperation.html#core":[8,0,0],
 "swoperation.html#external-modules":[8,1],
