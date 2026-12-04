@@ -203,10 +203,10 @@ var NAVTREEINDEX =
 "_h743_ethernetif_modifications.html",
 "flexptp__options__stm32h743_8h.html#a61bf41647b76c270fe5bb7079eada447",
 "minmax_8h.html#a3acffbd305ee72dcd4593c0d8af64a4f",
-"porting.html#port-config-master",
-"ptp__types_8h.html#a2964210d435f30e9125953c23045ea0ba0d18b938a553d2c2eddb2113b1aca22c",
-"slave_8h.html#a68cf8777261442862f4c04933015431b",
-"swoperation.html#master"
+"porting.html#port-config-BMCA",
+"ptp__types_8h.html#a150b207b681c01a6befbe53e941be6aaa958e6a2751a6051e4f8b7bf20f8fee69",
+"slave_8h.html#a30aa49f0ba417a3c8c6a820568b4d61a",
+"swoperation.html#best-master-clock-algorithm"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

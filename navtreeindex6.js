@@ -1,5 +1,8 @@
 var NAVTREEINDEX6 =
 {
+"swoperation.html#best-master-clock-algorithm":[8,0,1],
+"swoperation.html#core":[8,0,0],
+"swoperation.html#external-modules":[8,1],
 "swoperation.html#master":[8,0,2],
 "swoperation.html#slave":[8,0,3],
 "task__ptp_8c.html":[10,0,1,0,44],

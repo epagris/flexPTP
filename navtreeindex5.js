@@ -1,5 +1,8 @@
 var NAVTREEINDEX5 =
 {
+"slave_8h.html#a30aa49f0ba417a3c8c6a820568b4d61a":[10,0,1,0,41,3],
+"slave_8h.html#a591f9730a29b5536e2590e3689a813fe":[10,0,1,0,41,4],
+"slave_8h.html#a60dc495fe5f15e94a222255ffb37f11c":[10,0,1,0,41,2],
 "slave_8h.html#a68cf8777261442862f4c04933015431b":[10,0,1,0,41,6],
 "slave_8h.html#a90a31f932773e9b3ed5b9decb305025f":[10,0,1,0,41,5],
 "slave_8h.html#a927306898d8aac86ecdc6f8f73532a61":[10,0,1,0,41,1],
@@ -246,8 +249,5 @@ var NAVTREEINDEX5 =
 "swoperation.html#autotoc_md96":[8,0,0,1],
 "swoperation.html#autotoc_md97":[8,0,2,0],
 "swoperation.html#autotoc_md98":[8,0,2,1],
-"swoperation.html#autotoc_md99":[8,0,2,1,0],
-"swoperation.html#best-master-clock-algorithm":[8,0,1],
-"swoperation.html#core":[8,0,0],
-"swoperation.html#external-modules":[8,1]
+"swoperation.html#autotoc_md99":[8,0,2,1,0]
 };
