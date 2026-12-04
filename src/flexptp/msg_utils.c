@@ -1,7 +1,7 @@
 /* (C) András Wiesner, 2020-2022 */
 
-#include "ptp_types.h"
 #include "format_utils.h"
+#include "ptp_types.h"
 
 #include <string.h>
 
@@ -79,8 +79,11 @@ void ptp_extract_header(PtpHeader *pHeader, const void *pPayload) {
     ptp_load_flags(&pHeader->flags, FLEXPTP_ntohs(flags));
 
     // read correction field parts
-    pHeader->correction_subns = FLEXPTP_ntohll(correctionField) & 0xffff;
-    pHeader->correction_ns = ((int64_t) (FLEXPTP_ntohll(correctionField))) / 0x10000;
+    uint64_t correctionFieldLocal = FLEXPTP_ntohll(correctionField); // NBO -> LBO conversion
+    pHeader->correction_subns = correctionFieldLocal & 0xffff;       // extract subnanosecond part
+    uint64_t correctionFieldBits = (correctionFieldLocal >> 16) |    // 48 -> 64-bit sign extension
+                                   (((uint64_t)((correctionFieldLocal & ((uint64_t)1 << 63)) ? 0xFFFF : 0x0)) << 48);
+    pHeader->correction_ns = (int64_t)correctionFieldBits; // casting to the signed type
 
     pHeader->messageLength = FLEXPTP_ntohs(pHeader->messageLength);
     pHeader->sourcePortID = FLEXPTP_ntohs(pHeader->sourcePortID);
@@ -101,7 +104,7 @@ void ptp_construct_binary_header(void *pData, const PtpHeader *pHeader) {
     uint16_t flags = FLEXPTP_htons(ptp_write_flags(&pHeader->flags)); // convert from header fields
 
     // fill in correction value
-    uint64_t correctionField = FLEXPTP_htonll((pHeader->correction_ns << 16) | (pHeader->correction_subns));
+    uint64_t correctionField = FLEXPTP_htonll(((uint64_t)pHeader->correction_ns << 16) | (pHeader->correction_subns));
 
     // copy fields
     firstByte = (pHeader->transportSpecific << 4) | (pHeader->messageType & 0x0f);
@@ -141,7 +144,7 @@ void ptp_extract_announce_message(PtpAnnounceBody *pAnnounce, void *pPayload) {
     pAnnounce->localStepsRemoved = FLEXPTP_ntohs(pAnnounce->localStepsRemoved);
 }
 
-void ptp_construct_binary_announce_message(void * pData, const PtpAnnounceBody * pAnnounce) {
+void ptp_construct_binary_announce_message(void *pData, const PtpAnnounceBody *pAnnounce) {
     // cast header to byte accessible form
     uint8_t *p = (uint8_t *)pData + (PTP_HEADER_LENGTH + PTP_TIMESTAMP_LENGTH);
 
