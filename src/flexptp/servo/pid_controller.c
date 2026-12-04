@@ -94,8 +94,8 @@ static void pid_ctrl_register_cli_commands() {
 
 #ifdef CLI_REMOVE_CMD
 static void pid_ctrl_remove_cli_commands() {
-    CLI_REMOVE_CMD(sCliCmdIdx.params);
     CLI_REMOVE_CMD(sCliCmdIdx.internals);
+    CLI_REMOVE_CMD(sCliCmdIdx.params);
 }
 #endif
 

@@ -386,8 +386,9 @@ void ptp_register_cli_commands() {
 
 void ptp_remove_cli_commands() {
 #ifdef CLI_REMOVE_CMD
-    for (uint8_t i = 0; i < CMD_N; i++) {
-        CLI_REMOVE_CMD(i);
+    // Remove commands by starting from the last registered one.
+    for (uint8_t i = CMD_N; i > 0; i--) {
+        CLI_REMOVE_CMD(sCmds[i - 1]);
     }
 #endif // CLI_REMOVE_CMD
 }

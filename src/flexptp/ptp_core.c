@@ -99,14 +99,17 @@ void ptp_init(void) {
 
 // deinit PTP module
 void ptp_deinit() {
+    // deinitialize controller -- before the CLI commands go: the servo registers its own commands
+    // after ptp_init() has registered flexPTP's, so it removes them first. With a CLI whose handles
+    // are positions in its table, removing the earlier ones first would move the servo's down,
+    // and the handles it kept would name nothing.
+    PTP_SERVO_DEINIT();
+
     /* ---- COMMON ----- */
 #ifdef CLI_REG_CMD
     // remove cli commands
     ptp_remove_cli_commands();
 #endif // CLI_REG_CMD
-
-    // deinitialize controller
-    PTP_SERVO_DEINIT();
 
     /* ----- SBMC ------ */
     ptp_bmca_destroy();
