@@ -331,11 +331,11 @@ $(document).ready(function(){initNavTree('ptp__defs_8h_source.html',''); initRes
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="comment">// ---- NETWORK-HOST CONVERSIONS ----</span></div>
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="comment">// -- These are STATICALLY COMPUTABLE macros! ---</span></div>
 <div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="ptp__defs_8h.html#a269a398fab4b61d3955f84b30a0c5605">  222</a></span><span class="preprocessor">#define FLEXPTP_htonl(a)          \</span></div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="preprocessor">    ((((a) &gt;&gt; 24) &amp; 0x000000ff) | \</span></div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="preprocessor">     (((a) &gt;&gt; 8) &amp; 0x0000ff00) |  \</span></div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="preprocessor">     (((a) &lt;&lt; 8) &amp; 0x00ff0000) |  \</span></div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="preprocessor">     (((a) &lt;&lt; 24) &amp; 0xff000000))</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="ptp__defs_8h.html#a269a398fab4b61d3955f84b30a0c5605">  222</a></span><span class="preprocessor">#define FLEXPTP_htonl(a)                      \</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="preprocessor">    (((((uint32_t)(a)) &gt;&gt; 24) &amp; 0x000000ff) | \</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="preprocessor">     ((((uint32_t)(a)) &gt;&gt; 8) &amp; 0x0000ff00) |  \</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="preprocessor">     ((((uint32_t)(a)) &lt;&lt; 8) &amp; 0x00ff0000) |  \</span></div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span><span class="preprocessor">     ((((uint32_t)(a)) &lt;&lt; 24) &amp; 0xff000000))</span></div>
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="ptp__defs_8h.html#a64e252c931e0c1035f34c36a783d53fd">  228</a></span><span class="preprocessor">#define FLEXPTP_ntohl(a) FLEXPTP_htonl((a))</span></div>
 <div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>

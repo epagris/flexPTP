@@ -395,10 +395,10 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    ((((a) &gt;&gt; 24) &amp; 0x000000ff) | \</div>
-<div class="line">     (((a) &gt;&gt; 8) &amp; 0x0000ff00) |  \</div>
-<div class="line">     (((a) &lt;&lt; 8) &amp; 0x00ff0000) |  \</div>
-<div class="line">     (((a) &lt;&lt; 24) &amp; 0xff000000))</div>
+<b>Value:</b><div class="fragment"><div class="line">    (((((uint32_t)(a)) &gt;&gt; 24) &amp; 0x000000ff) | \</div>
+<div class="line">     ((((uint32_t)(a)) &gt;&gt; 8) &amp; 0x0000ff00) |  \</div>
+<div class="line">     ((((uint32_t)(a)) &lt;&lt; 8) &amp; 0x00ff0000) |  \</div>
+<div class="line">     ((((uint32_t)(a)) &lt;&lt; 24) &amp; 0xff000000))</div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="ptp__defs_8h_source.html#l00222">222</a> of file <a class="el" href="ptp__defs_8h_source.html">ptp_defs.h</a>.</p>
 
