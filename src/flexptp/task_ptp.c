@@ -478,10 +478,7 @@ void ptp_receive_enqueue(const void *pPayload, uint32_t len, uint32_t ts_sec, ui
         return;
     }
 
-    // Drop what cannot be a PTPv2 message before it takes a buffer. Everything downstream parses
-    // a whole common header, and each handler its fixed body, out of the receive slot whatever
-    // was received -- so a short datagram used to be parsed partly from the bytes the previous
-    // message left there, and a PTPv1 message as a PTPv2 one.
+    // Drop what cannot be a PTPv2 message before it takes a buffer.
     if (!ptp_msg_plausible(pPayload, len)) {
         return;
     }
