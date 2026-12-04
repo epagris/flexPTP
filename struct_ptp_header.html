@@ -130,8 +130,8 @@ Collaboration diagram for PtpHeader:</div>
 <div class="dyncontent">
 <div class="center"><img src="struct_ptp_header__coll__graph.png" border="0" usemap="#a_ptp_header_coll__map" alt="Collaboration graph"/></div>
 <map name="a_ptp_header_coll__map" id="a_ptp_header_coll__map">
-<area shape="rect" title="PTP message header structure." alt="" coords="5,93,96,119"/>
-<area shape="rect" href="struct_ptp_flags.html" title="PTP flags structure." alt="" coords="11,5,90,31"/>
+<area shape="rect" title="PTP message header structure." alt="" coords="5,98,95,126"/>
+<area shape="rect" href="struct_ptp_flags.html" title="PTP flags structure." alt="" coords="11,5,89,33"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -159,12 +159,12 @@ Data Fields</h2></td></tr>
 <tr class="memitem:ab683c52b0d57a75c91d72018d4fb3a2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_ptp_flags.html">PtpFlags</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#ab683c52b0d57a75c91d72018d4fb3a2c">flags</a></td></tr>
 <tr class="memdesc:ab683c52b0d57a75c91d72018d4fb3a2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flags.  <br /></td></tr>
 <tr class="separator:ab683c52b0d57a75c91d72018d4fb3a2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae1211043f4c4f80dd4c652dc98a8ac3e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#ae1211043f4c4f80dd4c652dc98a8ac3e">correction_ns</a></td></tr>
-<tr class="memdesc:ae1211043f4c4f80dd4c652dc98a8ac3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction nanoseconds.  <br /></td></tr>
-<tr class="separator:ae1211043f4c4f80dd4c652dc98a8ac3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6427e8df3564917f1d48d33cd334ba6"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#af6427e8df3564917f1d48d33cd334ba6">correction_subns</a></td></tr>
-<tr class="memdesc:af6427e8df3564917f1d48d33cd334ba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction subnanoseconds.  <br /></td></tr>
-<tr class="separator:af6427e8df3564917f1d48d33cd334ba6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a204482a1091c57e326f2895f3c004766"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#a204482a1091c57e326f2895f3c004766">correction_ns</a></td></tr>
+<tr class="memdesc:a204482a1091c57e326f2895f3c004766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction nanoseconds.  <br /></td></tr>
+<tr class="separator:a204482a1091c57e326f2895f3c004766"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbde43651b4c5dfbe443b705833475db"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#adbde43651b4c5dfbe443b705833475db">correction_subns</a></td></tr>
+<tr class="memdesc:adbde43651b4c5dfbe443b705833475db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Correction subnanoseconds.  <br /></td></tr>
+<tr class="separator:adbde43651b4c5dfbe443b705833475db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad59068b091ed3b4e0ab1786b175fa65b"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#ad59068b091ed3b4e0ab1786b175fa65b">_r3</a></td></tr>
 <tr class="separator:ad59068b091ed3b4e0ab1786b175fa65b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54ef39a9b6440c9e8baea18ac969a4b4"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_ptp_header.html#a54ef39a9b6440c9e8baea18ac969a4b4">clockIdentity</a></td></tr>
@@ -255,14 +255,14 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
-<a id="ae1211043f4c4f80dd4c652dc98a8ac3e" name="ae1211043f4c4f80dd4c652dc98a8ac3e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1211043f4c4f80dd4c652dc98a8ac3e">&#9670;&#160;</a></span>correction_ns</h2>
+<a id="a204482a1091c57e326f2895f3c004766" name="a204482a1091c57e326f2895f3c004766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a204482a1091c57e326f2895f3c004766">&#9670;&#160;</a></span>correction_ns</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t correction_ns</td>
+          <td class="memname">int64_t correction_ns</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -273,14 +273,14 @@ Data Fields</h2></td></tr>
 
 </div>
 </div>
-<a id="af6427e8df3564917f1d48d33cd334ba6" name="af6427e8df3564917f1d48d33cd334ba6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6427e8df3564917f1d48d33cd334ba6">&#9670;&#160;</a></span>correction_subns</h2>
+<a id="adbde43651b4c5dfbe443b705833475db" name="adbde43651b4c5dfbe443b705833475db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbde43651b4c5dfbe443b705833475db">&#9670;&#160;</a></span>correction_subns</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t correction_subns</td>
+          <td class="memname">uint16_t correction_subns</td>
         </tr>
       </table>
 </div><div class="memdoc">
