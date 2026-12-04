@@ -43,13 +43,13 @@ static volatile bool sPTP_operating = false; // does the PTP subsystem operate?
 
 #if defined(FLEXPTP_NON_LINUX_OS)
 #ifndef PTP_TASK_STOP_TIMEOUT_MS
-#define PTP_TASK_STOP_TIMEOUT_MS (2000) ///< How long unreg_task_ptp() waits for the PTP task to stop at a safe point
+#define PTP_TASK_STOP_TIMEOUT_MS (2000) ///< unreg_task_ptp() timeout
 #endif
 #ifdef FLEXPTP_FREERTOS
 #include "semphr.h"
-static SemaphoreHandle_t sParked = NULL; ///< given by the PTP task once it has stopped where it holds nothing
+static SemaphoreHandle_t sParked = NULL; ///< semaphore for managing safe flexPTP shutdown
 #elif defined(FLEXPTP_CMSIS_OS2)
-static osSemaphoreId_t sParked = NULL; ///< given by the PTP task once it has stopped where it holds nothing
+static osSemaphoreId_t sParked = NULL; ///< semaphore for managing safe flexPTP shutdown
 #endif
 #endif
 
@@ -323,14 +323,14 @@ static void ptp_destroy_message_queues() {
     vQueueDelete(sEventFIFO);
     vQueueDelete(sNotificationFIFO);
     vQueueDelete(sTxCbFIFO);
-    sRxPacketFIFO = sTxPacketFIFO = sEventFIFO = sNotificationFIFO = sTxCbFIFO = NULL; // no dangling handles
+    sRxPacketFIFO = sTxPacketFIFO = sEventFIFO = sNotificationFIFO = sTxCbFIFO = NULL;
 #elif defined(FLEXPTP_CMSIS_OS2)
     osMessageQueueDelete(sRxPacketFIFO);
     osMessageQueueDelete(sTxPacketFIFO);
     osMessageQueueDelete(sEventFIFO);
     osMessageQueueDelete(sNotificationFIFO);
     osMessageQueueDelete(sTxCbFIFO);
-    sRxPacketFIFO = sTxPacketFIFO = sEventFIFO = sNotificationFIFO = sTxCbFIFO = NULL; // no dangling handles
+    sRxPacketFIFO = sTxPacketFIFO = sEventFIFO = sNotificationFIFO = sTxCbFIFO = NULL;
 #elif defined(FLEXPTP_LINUX)
     CLOSE_PIPE(sRxPacketFIFO);
     CLOSE_PIPE(sTxPacketFIFO);
@@ -430,7 +430,7 @@ bool reg_task_ptp() {
 // unregister PTP task
 #if defined(FLEXPTP_NON_LINUX_OS)
 /**
- * Have the PTP task stop where it holds nothing, and wait for it to say so.
+ * Have the PTP task stop where it holds nothing.
  *
  * Deleting it wherever it happens to be is not safe: a task deleted while it holds a mutex leaves
  * that mutex held for ever -- lwIP's core lock inside a transmit, an application's console lock
@@ -473,9 +473,7 @@ static void ptp_park_task(void) {
 
 void unreg_task_ptp() {
     // Stop accepting work FIRST. From here on, a received message, or a transmit timestamp that a
-    // MAC driver reports for a frame sent just before the stop, is dropped at the door. This used
-    // to be the last step, after the queues had been deleted -- with their handles left dangling
-    // -- so a late timestamp was posted into freed memory.
+    // MAC driver reports for a frame sent just before the stop, is dropped at the door.
     sPTP_operating = false;
 
     ptp_remove_heartbeat_tmr(); // remove the heartbeat timer
@@ -674,9 +672,7 @@ bool ptp_transmit_enqueue(const RawPtpMessage *pMsg) {
 }
 
 void ptp_transmit_timestamp_cb(uint32_t uid, uint32_t seconds, uint32_t nanoseconds) {
-    // Dropped once PTP is stopping: the queues below are deleted, or about to be. A MAC driver
-    // reports a frame's timestamp whenever its transmission completes -- after the stop, for a
-    // frame queued just before it.
+    // Drop messages if PTP is stopping.
     if (!sPTP_operating) {
         return;
     }
@@ -939,7 +935,7 @@ fifo_pop(&sNotificationFIFO, &notification);
 #ifdef FLEXPTP_LINUX
                 run = false;
 #elif defined(FLEXPTP_FREERTOS)
-                // every step of this iteration is complete, so nothing is held: say so, and park
+                // every step of this iteration is complete, so nothing is held, park
                 // until unreg_task_ptp() deletes this task (see ptp_park_task())
                 if (sParked != NULL) {
                     xSemaphoreGive(sParked);
