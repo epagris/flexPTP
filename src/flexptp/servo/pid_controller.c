@@ -94,7 +94,6 @@ static void pid_ctrl_register_cli_commands() {
 
 #ifdef CLI_REMOVE_CMD
 static void pid_ctrl_remove_cli_commands() {
-    // Last registered first, as ptp_remove_cli_commands() does, and for the same reason.
     CLI_REMOVE_CMD(sCliCmdIdx.internals);
     CLI_REMOVE_CMD(sCliCmdIdx.params);
 }

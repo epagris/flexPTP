@@ -232,7 +232,6 @@ static void register_cmd_commands() {
 
 #ifdef CLI_REMOVE_CMD
 static void remove_cmd_commands() {
-    // By handle, last first -- as ptp_remove_cli_commands() does, and for the same reasons.
     for (uint8_t i = KF_CMDH_N; i > 0; i--) {
         CLI_REMOVE_CMD(cmd_handles[i - 1]);
     }
