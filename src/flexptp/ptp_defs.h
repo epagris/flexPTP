@@ -120,7 +120,7 @@ extern const uint8_t PTP_ETHERNET_PEER_DELAY[6]; ///< PTP's L2 Peer_Delay Ethern
 #endif
 #endif
 
-#ifndef FLEXPTP_TASK_STASK_SIZE
+#ifndef FLEXPTP_TASK_STACK_SIZE
 #define FLEXPTP_TASK_STACK_SIZE (2048) ///< flexPTP task stack size
 #endif
 
