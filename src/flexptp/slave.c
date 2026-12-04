@@ -327,11 +327,7 @@ void ptp_slave_process_message(RawPtpMessage *pRawMsg, PtpHeader *pHeader) {
     PtpMessageType mt = pHeader->messageType;
     PtpDelayMechanism dm = S.profile.delayMechanism;
 
-    // Sync, Follow_Up and Delay_Resp count only from the selected master's port. Taken from any
-    // sender, one foreign Sync between two of the master's cycles parked the slave on a
-    // sequenceId that never came, and the master's own Sync was then discarded: a second,
-    // misconfigured master on the domain stopped synchronisation while the BMCA still reported
-    // the right master. Peer-delay messages are between link neighbours and are not filtered.
+    // Sync, Follow_Up and Delay_Resp count only from the selected master's port.
     if (((mt == PTP_MT_Sync) || (mt == PTP_MT_Follow_Up) || (mt == PTP_MT_Delay_Resp)) && !ptp_bmca_is_parent(pHeader)) {
         return;
     }
