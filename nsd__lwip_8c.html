@@ -151,6 +151,8 @@ Functions</h2></td></tr>
 <tr class="separator:a403275d7e5b31f6714a93ebd28d1c2e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24753749e0c2b12123c939fcddb1981e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="nsd__lwip_8c.html#a24753749e0c2b12123c939fcddb1981e">ptp_nsd_init</a> (const <a class="el" href="struct_nsd_init_settings.html">NsdInitSettings</a> *init)</td></tr>
 <tr class="separator:a24753749e0c2b12123c939fcddb1981e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9277cf67908dbce2426b7b58cb506198"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="nsd__lwip_8c.html#a9277cf67908dbce2426b7b58cb506198">ptp_enqueue_pbuf</a> (struct pbuf *p, uint16_t offset, uint16_t len, <a class="el" href="ptp__types_8h.html#a2964210d435f30e9125953c23045ea0b">PtpTransportType</a> tp)</td></tr>
+<tr class="separator:a9277cf67908dbce2426b7b58cb506198"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b422306adb807427ed243129d139c8b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="nsd__lwip_8c.html#a7b422306adb807427ed243129d139c8b">ptp_receive_cb</a> (void *pArg, struct udp_pcb *pPCB, struct pbuf *pP, const <a class="el" href="ptp__defs_8h.html#ace0914133938da206cea00ef96e8061a">ip_addr_t</a> *pAddr, uint16_t port)</td></tr>
 <tr class="separator:a7b422306adb807427ed243129d139c8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a202fbe6ff51f6e1f54b9792ea10f3b25"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="nsd__lwip_8c.html#a202fbe6ff51f6e1f54b9792ea10f3b25">ptp_nsd_transmit_msg</a> (<a class="el" href="struct_raw_ptp_message.html">RawPtpMessage</a> *pMsg, uint32_t uid)</td></tr>
@@ -200,7 +202,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00227">227</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00245">245</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>
@@ -231,7 +233,57 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00230">230</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00248">248</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+
+</div>
+</div>
+<a id="a9277cf67908dbce2426b7b58cb506198" name="a9277cf67908dbce2426b7b58cb506198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9277cf67908dbce2426b7b58cb506198">&#9670;&#160;</a></span>ptp_enqueue_pbuf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void ptp_enqueue_pbuf </td>
+          <td>(</td>
+          <td class="paramtype">struct pbuf *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ptp__types_8h.html#a2964210d435f30e9125953c23045ea0b">PtpTransportType</a>&#160;</td>
+          <td class="paramname"><em>tp</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00149">149</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>
@@ -258,7 +310,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00223">223</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00241">241</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>
@@ -344,7 +396,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00153">153</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00171">171</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>
@@ -454,7 +506,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00141">141</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00159">159</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>
@@ -498,7 +550,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00149">149</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00167">167</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>
@@ -518,7 +570,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00219">219</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nsd__lwip_8c_source.html#l00237">237</a> of file <a class="el" href="nsd__lwip_8c_source.html">nsd_lwip.c</a>.</p>
 
 </div>
 </div>

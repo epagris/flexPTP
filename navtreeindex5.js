@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"slave_8c_source.html":[10,0,1,0,40],
 "slave_8h.html":[10,0,1,0,41],
 "slave_8h.html#a234d98f0663f110f6be6fa2a56df2bb7":[10,0,1,0,41,0],
 "slave_8h.html#a30aa49f0ba417a3c8c6a820568b4d61a":[10,0,1,0,41,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "swoperation.html#autotoc_md102":[8,0,3,1],
 "swoperation.html#autotoc_md103":[8,0,3,1,0],
 "swoperation.html#autotoc_md104":[8,0,3,1,1],
-"swoperation.html#autotoc_md94":[8,0],
-"swoperation.html#autotoc_md95":[8,0,0,0]
+"swoperation.html#autotoc_md94":[8,0]
 };
