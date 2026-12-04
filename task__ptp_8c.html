@@ -158,12 +158,12 @@ Macros</h2></td></tr>
 <tr class="memitem:a73703b12e7d6b67edd044c3d9306c55b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__ptp_8c.html#a73703b12e7d6b67edd044c3d9306c55b">EVENT_FIFO_LENGTH</a>&#160;&#160;&#160;(16)</td></tr>
 <tr class="memdesc:a73703b12e7d6b67edd044c3d9306c55b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event FIFO length.  <br /></td></tr>
 <tr class="separator:a73703b12e7d6b67edd044c3d9306c55b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a761b896e14cf79b785ebe72bb5722863"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__ptp_8c.html#a761b896e14cf79b785ebe72bb5722863">NOTIFICATION_FIFO_LENGTH</a>&#160;&#160;&#160;(16)</td></tr>
-<tr class="memdesc:a761b896e14cf79b785ebe72bb5722863"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notification FIFO length.  <br /></td></tr>
-<tr class="separator:a761b896e14cf79b785ebe72bb5722863"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a020b0833bd23516690c39c208c715def"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__ptp_8c.html#a020b0833bd23516690c39c208c715def">TX_CALLBACK_FIFO_LENGTH</a>&#160;&#160;&#160;(10)</td></tr>
 <tr class="memdesc:a020b0833bd23516690c39c208c715def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmit callback FIFO length.  <br /></td></tr>
 <tr class="separator:a020b0833bd23516690c39c208c715def"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a761b896e14cf79b785ebe72bb5722863"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__ptp_8c.html#a761b896e14cf79b785ebe72bb5722863">NOTIFICATION_FIFO_LENGTH</a>&#160;&#160;&#160;(<a class="el" href="task__ptp_8c.html#ace2de45925d7f22db605219809d77b7a">RX_PACKET_FIFO_LENGTH</a> + <a class="el" href="task__ptp_8c.html#adc17615268db5366e8765834d70f6cf6">TX_PACKET_FIFO_LENGTH</a> + <a class="el" href="task__ptp_8c.html#a73703b12e7d6b67edd044c3d9306c55b">EVENT_FIFO_LENGTH</a> + <a class="el" href="task__ptp_8c.html#a020b0833bd23516690c39c208c715def">TX_CALLBACK_FIFO_LENGTH</a>)</td></tr>
+<tr class="memdesc:a761b896e14cf79b785ebe72bb5722863"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notification FIFO length.  <br /></td></tr>
+<tr class="separator:a761b896e14cf79b785ebe72bb5722863"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a40b9087c0168e13e36ca9c07ea8584fa"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__ptp_8c.html#a40b9087c0168e13e36ca9c07ea8584fa">TX_TTL_MS</a>&#160;&#160;&#160;(2000)</td></tr>
 <tr class="memdesc:a40b9087c0168e13e36ca9c07ea8584fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">TTL for outbound packets.  <br /></td></tr>
 <tr class="separator:a40b9087c0168e13e36ca9c07ea8584fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -253,14 +253,14 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define NOTIFICATION_FIFO_LENGTH&#160;&#160;&#160;(16)</td>
+          <td class="memname">#define NOTIFICATION_FIFO_LENGTH&#160;&#160;&#160;(<a class="el" href="task__ptp_8c.html#ace2de45925d7f22db605219809d77b7a">RX_PACKET_FIFO_LENGTH</a> + <a class="el" href="task__ptp_8c.html#adc17615268db5366e8765834d70f6cf6">TX_PACKET_FIFO_LENGTH</a> + <a class="el" href="task__ptp_8c.html#a73703b12e7d6b67edd044c3d9306c55b">EVENT_FIFO_LENGTH</a> + <a class="el" href="task__ptp_8c.html#a020b0833bd23516690c39c208c715def">TX_CALLBACK_FIFO_LENGTH</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Notification FIFO length. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00058">58</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00061">61</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -296,7 +296,7 @@ Variables</h2></td></tr>
 
 <p>TTL for inbound packets. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00063">63</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00065">65</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -314,7 +314,7 @@ Variables</h2></td></tr>
 
 <p>Transmit callback FIFO length. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00059">59</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00058">58</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -350,7 +350,7 @@ Variables</h2></td></tr>
 
 <p>TTL for outbound packets. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00062">62</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00064">64</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -381,7 +381,7 @@ Variables</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00070">70</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00072">72</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -402,7 +402,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Is the PTP task operating? </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00875">875</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00877">877</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -430,7 +430,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Construct the heartbeat timer. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00170">170</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00172">172</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -457,7 +457,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00246">246</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00248">248</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -484,7 +484,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00306">306</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00308">308</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -512,7 +512,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>successful posting </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00445">445</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00447">447</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -542,7 +542,7 @@ Variables</h2></td></tr>
 <p>Provide the flexPTP with periodic ticks of PTP_HEARTBEAT_TICKRATE_MS intervals. This function is only exposed if operating in FLEXPTP_OSLESS mode!</p>
 <p>Call this function at PTP_HEARTBEAT_TICKRATE_MS intervals if operating in FLEXPTP_OSLESS mode, otherwise flexPTP manages it. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00152">152</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00154">154</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -581,7 +581,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>successful timestamp fetch </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00649">649</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00651">651</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -640,7 +640,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00474">474</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00476">476</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -668,7 +668,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Remove the heartbeat timer. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00202">202</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00204">204</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -688,7 +688,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Start the heartbeat timer. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00216">216</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00218">218</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -708,7 +708,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Stop the heartbeat timer. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00231">231</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00233">233</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -736,7 +736,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>successful insertion </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00549">549</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00551">551</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -781,7 +781,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00604">604</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00606">606</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -802,7 +802,7 @@ Variables</h2></td></tr>
 <p>Register PTP task.</p>
 <dl class="section return"><dt>Returns</dt><dd>initialization successful </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00332">332</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00334">334</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -832,7 +832,7 @@ Variables</h2></td></tr>
 <p>flexPTP's main loop. This function is only exposed if operating in FLEXPTP_OSLESS mode!</p>
 <p>Call this function periodically to advance internal processing if operating in FLEXPTP_OSLESS mode, otherwise the library internally manages it. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00673">673</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00675">675</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
@@ -852,7 +852,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Unreg PTP task. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00417">417</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__ptp_8c_source.html#l00419">419</a> of file <a class="el" href="task__ptp_8c_source.html">task_ptp.c</a>.</p>
 
 </div>
 </div>
