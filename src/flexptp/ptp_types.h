@@ -329,6 +329,8 @@ typedef struct {
     uint16_t masterTOCntr;           ///< Current master announce dropout counter
     uint32_t stateDuration;          ///< Heartbeat cycles since last state transition
     bool preventMasterSwitchOver;    ///< Set if master switchover is prohibited
+    uint64_t parentClockIdentity;    ///< ClockIndentity of the selected master's Announce
+    uint16_t parentPortNumber;       ///< PortID of the selected master's Announce
 } PtpBmcaState;
 
 /**
