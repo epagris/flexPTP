@@ -55,8 +55,10 @@ static bool sPTP_operating = false; // does the PTP subsystem operate?
 // FIFO for incoming packets
 #if defined(FLEXPTP_NON_LINUX_OS) || defined(FLEXPTP_OSLESS)
 #define EVENT_FIFO_LENGTH (16)        ///< Event FIFO length
-#define NOTIFICATION_FIFO_LENGTH (16) ///< Notification FIFO length
 #define TX_CALLBACK_FIFO_LENGTH (10)  ///< Transmit callback FIFO length
+
+// Make the notification FIFO reserve place for every possible single item in all related FIFOs combined.
+#define NOTIFICATION_FIFO_LENGTH (RX_PACKET_FIFO_LENGTH + TX_PACKET_FIFO_LENGTH + EVENT_FIFO_LENGTH + TX_CALLBACK_FIFO_LENGTH) ///< Notification FIFO length
 #endif
 
 #define TX_TTL_MS (2000) ///< TTL for outbound packets
