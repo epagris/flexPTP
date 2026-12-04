@@ -3,6 +3,7 @@ var task__ptp_8c =
     [ "TxTs", "struct_tx_ts.html", "struct_tx_ts" ],
     [ "EVENT_FIFO_LENGTH", "task__ptp_8c.html#a73703b12e7d6b67edd044c3d9306c55b", null ],
     [ "NOTIFICATION_FIFO_LENGTH", "task__ptp_8c.html#a761b896e14cf79b785ebe72bb5722863", null ],
+    [ "PTP_TASK_STOP_TIMEOUT_MS", "task__ptp_8c.html#af59fcb9410d14e3bf78a8e45afafb740", null ],
     [ "RX_PACKET_FIFO_LENGTH", "task__ptp_8c.html#ace2de45925d7f22db605219809d77b7a", null ],
     [ "RX_TTL_MS", "task__ptp_8c.html#a78ca5e32b50ab736ef769dccfea74238", null ],
     [ "TX_CALLBACK_FIFO_LENGTH", "task__ptp_8c.html#a020b0833bd23516690c39c208c715def", null ],
@@ -21,6 +22,7 @@ var task__ptp_8c =
     [ "ptp_destroy_message_queues", "task__ptp_8c.html#a595ff09b623076f97e8581dd046ac914", null ],
     [ "ptp_event_enqueue", "task__ptp_8c.html#a73b5e9841da53dee4d9230d8a418b2ac", null ],
     [ "ptp_heartbeat_tmr_cb", "task__ptp_8c.html#aec5bf8fe2ef6218628f1c23dc6029120", null ],
+    [ "ptp_park_task", "task__ptp_8c.html#a781bc4d2a4f227a6da7ec0a980093a43", null ],
     [ "ptp_read_and_clear_transmit_timestamp", "task__ptp_8c.html#aad30f8dedd228ec115b9603cd80de665", null ],
     [ "ptp_receive_enqueue", "task__ptp_8c.html#a1409be7128c102f50cc590ec0aa817e0", null ],
     [ "ptp_remove_heartbeat_tmr", "task__ptp_8c.html#afea6b13ced1716b71b2d6d6db971cab7", null ],
@@ -31,6 +33,7 @@ var task__ptp_8c =
     [ "reg_task_ptp", "task__ptp_8c.html#aff77e313d172028af7484d66ef2cef1f", null ],
     [ "task_ptp", "task__ptp_8c.html#a2670d7e2f02b9edd806eeeb6b2782069", null ],
     [ "unreg_task_ptp", "task__ptp_8c.html#a5fd98059e4c2ec1004c74064e17cbe4c", null ],
-    [ "sPTP_operating", "task__ptp_8c.html#a776e203ff0348db484d0d444cc36ef77", null ],
+    [ "sParked", "task__ptp_8c.html#a060544cf8d5464164856c4a7d22d865e", null ],
+    [ "sPTP_operating", "task__ptp_8c.html#a34750b2b01e2d5a10f1189027c8d761e", null ],
     [ "sTH", "task__ptp_8c.html#aced1d5c98ca0a34d5d3a999858adb984", null ]
 ];
