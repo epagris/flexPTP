@@ -159,13 +159,18 @@ static void ptp_perform_correction() {
             // print info
             CLILOG(S.logging.logid && S.logging.info, "[LOG-INFO] ");
             CLILOG(S.logging.info, "Time difference has exceeded the coarse correction threshold [%" __PRI64_PREFIX "dns], compensation commenced!\n", d_ns);
+
+            // Measure the skew from this Sync on, not from the previous one: the master's
+            // time may have stepped in between (IEEE 802.1AS-2011 9.2.2.3), and a Sync
+            // period spanning a 50 ms step at 8 Sync/s reads as a skew of 286000 ppm.
+            S.slave.fastCompState = PTP_FC_SKEW_CORRECTION;
+            S.slave.fastCompCntr = 0;
+            goto retain_cycle_data;
         }
 
         uint8_t fccntr = S.slave.fastCompCntr;
         switch (fcs) {
-        case PTP_FC_IDLE:
-            fcs = PTP_FC_SKEW_CORRECTION;
-            fccntr = 0;
+        case PTP_FC_IDLE: // left above, on the Sync that crossed the threshold
         case PTP_FC_SKEW_CORRECTION:
             if (fccntr == PTP_FC_SKEW_CORRECTION_CYCLES) {
                 fcs = PTP_FC_TIME_CORRECTION;
