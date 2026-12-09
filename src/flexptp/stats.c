@@ -19,6 +19,19 @@ void ptp_clear_stats() {
 	S.stats.filtTimeErr = 100 * PTP_ACCURACY_LIMIT_NS; // prevent strange LOCKED-UNLOCKED-LOCKED series when starting up
 }
 
+// reset the lock state
+void ptp_reset_lock() {
+	S.stats.filtTimeErr = 100 * PTP_ACCURACY_LIMIT_NS; // measure the next master from scratch, as after ptp_clear_stats()
+
+	// end a held lock with a single DIVERGED message and UNLOCKED event
+	if (S.stats.locked) {
+		CLILOG(S.logging.logid && S.logging.locked, "[LOG-LCKD] ");
+		CLILOG(S.logging.locked, "PTP DIVERGED!\n");
+		PTP_IUEV(PTP_UEV_UNLOCKED);
+		S.stats.locked = false;
+	}
+}
+
 // get statistics
 const PtpStats* ptp_get_stats() {
 	return &S.stats;

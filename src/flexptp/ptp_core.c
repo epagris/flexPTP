@@ -225,6 +225,13 @@ void ptp_process_event(const PtpCoreEvent *event) {
             ptp_master_disable();
         }
 
+        // Only the SLAVE state follows a master. Leaving it (new master, master lost,
+        // or this clock becoming the master) ends the lock: ptp_collect_stats() is
+        // only called on Sync from the followed master, so nothing else would end it.
+        if (bmcaState != PTP_BMCA_SLAVE) {
+            ptp_reset_lock();
+        }
+
         // dispatch BMCA_STATE_CHANGED event
         PTP_IUEV(PTP_UEV_BMCA_STATE_CHANGED);
     } break;
