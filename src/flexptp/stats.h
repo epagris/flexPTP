@@ -33,6 +33,12 @@ void ptp_clear_stats();
 const PtpStats* ptp_get_stats(); 
 
 /**
+ * Reset the lock state: the clock is no longer following the master the lock was measured against.
+ * Reports UNLOCKED if the lock was held.
+ */
+void ptp_reset_lock();
+
+/**
  * Collect statistics.
  * 
  * @param d time error in nanoseconds.
