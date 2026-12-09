@@ -12,7 +12,6 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#include <math.h>
 
 #include "ptp_types.h"
 
@@ -49,7 +48,7 @@ void ptp_collect_stats(int64_t d);
  * Expression to test if the clock could be considered locked measuring agains a specific filtered PTP time error
  * @param th threshold in nanoseconds
  */
-#define PTP_IS_LOCKED(th) ((fabs(ptp_get_stats()->filtTimeErr) < (th)) && (ptp_get_current_master_clock_identity() != 0)) ///< Is the PTP clock seemingly locked considering threshold passed?
+#define PTP_IS_LOCKED(th) ((ptp_get_stats()->filtAbsTimeErr < (th)) && (ptp_get_current_master_clock_identity() != 0)) ///< Is the PTP clock seemingly locked considering threshold passed?
 
 #ifdef __cplusplus
 }
