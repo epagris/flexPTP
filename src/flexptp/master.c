@@ -137,6 +137,7 @@ static void ptp_send_follow_up(const RawPtpMessage *pMsg) {
     header.messageLength = followUp.size;
     header.control = PTP_CON_Follow_Up;
     // ptp_clear_flags(&(header.flags));
+    header.flags.PTP_TWO_STEP = false; // twoStepFlag belongs to Sync and Pdelay_Resp only (IEEE 802.1AS-2011 11.4.2.3, Table 11-4)
 
     // write fields
     ptp_construct_binary_header(followUp.data, &header); // insert header
