@@ -17,6 +17,21 @@
 void ptp_clear_stats() {
 	memset(&S.stats, 0, sizeof(PtpStats));
 	S.stats.filtTimeErr = 100 * PTP_ACCURACY_LIMIT_NS; // prevent strange LOCKED-UNLOCKED-LOCKED series when starting up
+	S.stats.filtAbsTimeErr = S.stats.filtTimeErr;
+}
+
+// reset the lock state
+void ptp_reset_lock() {
+	S.stats.filtTimeErr = 100 * PTP_ACCURACY_LIMIT_NS; // measure the next master from scratch, as after ptp_clear_stats()
+	S.stats.filtAbsTimeErr = S.stats.filtTimeErr;
+
+	// end a held lock with a single DIVERGED message and UNLOCKED event
+	if (S.stats.locked) {
+		CLILOG(S.logging.logid && S.logging.locked, "[LOG-LCKD] ");
+		CLILOG(S.logging.locked, "PTP DIVERGED!\n");
+		PTP_IUEV(PTP_UEV_UNLOCKED);
+		S.stats.locked = false;
+	}
 }
 
 // get statistics
@@ -37,8 +52,13 @@ void ptp_collect_stats(int64_t d) {
 	y = a * y_prev + (1 - a) * d; // filtering equation
 	S.stats.filtTimeErr = y;
 
+	// Filter the magnitude for the lock decision: while the error swings between
+	// signs (servo overshoot), the signed average passes through zero and would
+	// report a brief LOCKED at every crossing.
+	S.stats.filtAbsTimeErr = a * S.stats.filtAbsTimeErr + (1 - a) * fabs((double)d);
+
 	// set locked state
-	bool locked = ((fabs(S.stats.filtTimeErr) < (PTP_ACCURACY_LIMIT_NS)) && (ptp_get_current_master_clock_identity() != 0));
+	bool locked = ((S.stats.filtAbsTimeErr < (PTP_ACCURACY_LIMIT_NS)) && (ptp_get_current_master_clock_identity() != 0));
 
 	// print "[LOG-LCKD]" only once
 	bool lockStateChanged = (locked != S.stats.locked);

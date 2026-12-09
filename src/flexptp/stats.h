@@ -32,6 +32,12 @@ void ptp_clear_stats();
 const PtpStats* ptp_get_stats(); 
 
 /**
+ * Reset the lock state: the clock is no longer following the master the lock was measured against.
+ * Reports UNLOCKED if the lock was held.
+ */
+void ptp_reset_lock();
+
+/**
  * Collect statistics.
  * 
  * @param d time error in nanoseconds.
@@ -42,7 +48,7 @@ void ptp_collect_stats(int64_t d);
  * Expression to test if the clock could be considered locked measuring agains a specific filtered PTP time error
  * @param th threshold in nanoseconds
  */
-#define PTP_IS_LOCKED(th) ((ptp_get_stats()->filtTimeErr < (th)) && (ptp_get_current_master_clock_identity() != 0)) ///< Is the PTP clock seemingly locked considering threshold passed?
+#define PTP_IS_LOCKED(th) ((ptp_get_stats()->filtAbsTimeErr < (th)) && (ptp_get_current_master_clock_identity() != 0)) ///< Is the PTP clock seemingly locked considering threshold passed?
 
 #ifdef __cplusplus
 }

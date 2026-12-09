@@ -472,6 +472,7 @@ typedef struct {
  */
 typedef struct {
     double filtTimeErr; ///< 0.1Hz lowpass-filtered time error
+    double filtAbsTimeErr; ///< 0.1Hz lowpass-filtered magnitude of the time error, used for the LOCKED state
     bool locked;        ///< is the PTP locked to defined limit?
     struct {
         uint32_t rx;    ///< number of incoming messages dropped
